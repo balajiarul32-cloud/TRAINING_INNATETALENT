@@ -1,0 +1,23 @@
+# Read the two strings
+s1 = input().strip()
+s2 = input().strip()
+
+# If lengths differ, they cannot be anagrams
+if len(s1) != len(s2):
+    print("NO")
+else:
+    freq = [0] * 26
+
+    # Count characters in first string
+    for ch in s1:
+        freq[ord(ch) - ord('a')] += 1
+
+    # Subtract counts using second string
+    for ch in s2:
+        freq[ord(ch) - ord('a')] -= 1
+
+    # Check if all counts are zero
+    if all(x == 0 for x in freq):
+        print("YES")
+    else:
+        print("NO")

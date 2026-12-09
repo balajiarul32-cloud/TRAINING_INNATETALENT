@@ -1,0 +1,11 @@
+# Read input
+s = input()
+ch = input()
+
+result = ""
+
+for c in s:
+    if c != ch:
+        result += c
+
+print(result)

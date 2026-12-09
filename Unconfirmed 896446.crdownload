@@ -1,0 +1,25 @@
+# Read input
+paragraph = input()
+search = input().lower()
+
+word = ""
+count = 0
+
+for ch in paragraph:
+    if ch.isalnum():      # Build a word using letters and digits
+        word += ch.lower()
+    else:                 # Word boundary
+        if word == search:
+            count += 1
+        word = ""
+
+# Check the last word if paragraph ends with a letter/digit
+if word == search:
+    count += 1
+
+if count > 0:
+    print("Found: Yes")
+else:
+    print("Found: No")
+
+print("Occurrences:", count)

@@ -1,0 +1,6 @@
+num = input().strip()
+
+if len(num) <= 4:
+    print(num)
+else:
+    print('*' * (len(num) - 4) + num[-4:])

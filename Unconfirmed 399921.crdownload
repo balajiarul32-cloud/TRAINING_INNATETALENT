@@ -1,0 +1,12 @@
+# Read the string
+s = input()
+
+result = ""
+seen = ""
+
+for ch in s:
+    if ch not in seen:
+        result += ch
+        seen += ch
+
+print(result)
