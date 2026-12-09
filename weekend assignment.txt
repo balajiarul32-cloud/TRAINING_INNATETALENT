@@ -1,0 +1,299 @@
+Q1. Number Analysis in a Range
+   l, r = map(int, input().split())
+c3 = 0
+c5 = 0
+total = 0
+print("Numbers:", end=" ")
+for i in range(l, r + 1):
+    if i % 3 == 0 and i % 5 == 0:
+        print(i, end=" ")
+        total += i
+    elif i % 3 == 0:
+        c3 += 1
+    elif i % 5 == 0:
+        c5 += 1
+print("\nCount Divisible by 3 Only:", c3)
+print("Count Divisible by 5 Only:", c5)
+print("Sum Divisible by Both:", total)
+Output:
+1 30
+Numbers: 15 30
+Count Divisible by 3 Only: 8
+Count Divisible by 5 Only: 4
+Sum Divisible by Both: 45
+
+Q2. Magic Number
+
+n = int(input())
+
+while n > 9:
+    s = 0
+    while n > 0:
+        s += n % 10
+        n //= 10
+    n = s
+
+if n == 1:
+    print("Magic Number")
+else:
+    print("Not a Magic Number")
+Output:
+1729
+Magic Number
+
+Q3. Largest Repeated Digit
+
+
+n = input()
+largest = -1
+
+for i in range(10):
+    if n.count(str(i)) > 1:
+        largest = i
+
+print(largest)
+
+Output:
+5838252
+8
+
+Q4. Exactly K Divisors
+
+
+n, k = map(int, input().split())
+
+num = n + 1
+
+while True:
+    count = 0
+
+    for i in range(1, num + 1):
+        if num % i == 0:
+            count += 1
+
+    if count == k:
+        print(num)
+        break
+
+    num += 1
+
+
+Output:
+10 4
+14
+
+Q5. ATM PIN Security Analyzer
+
+
+
+pin = input()
+
+if len(pin) == 4 and pin.isdigit():
+    a, b, c, d = map(int, pin)
+
+    if (len(set(pin)) != 1 and
+        a + b != c + d and
+        any(int(x) % 2 == 0 for x in pin) and
+        any(int(x) % 2 != 0 for x in pin)):
+        print("Secure PIN")
+    else:
+        print("Weak PIN")
+else:
+    print("Weak PIN")
+
+Output:
+1234
+Secure PIN
+
+
+Q6. Payment Transaction ID Validator
+
+
+n = input()
+
+if len(n) == 6 and n.isdigit():
+    total = sum(int(i) for i in n)
+    even = sum(int(i) % 2 == 0 for i in n)
+
+    if total % 3 == 0 and n[0] != n[-1] and even >= 2:
+        print("Valid Transaction ID")
+    else:
+        print("Invalid Transaction ID")
+else:
+    print("Invalid Transaction ID")
+
+
+
+Output:
+246813
+Valid Transaction ID
+
+
+Q7. Password Strength Checker
+
+
+s = input()
+
+upper = False
+lower = False
+digit = False
+special = False
+
+for i in s:
+    if i.isupper():
+        upper = True
+    elif i.islower():
+        lower = True
+    elif i.isdigit():
+        digit = True
+    elif i in "@#$!":
+        special = True
+
+if len(s) >= 8 and upper and lower and digit and special:
+    print("Strong Password")
+else:
+    print("Weak Password")
+
+
+Output:
+MyPass@123
+Strong Password
+
+
+Q8. Food Ordering and Billing System
+
+total = 0
+count = 0
+
+while True:
+    n = int(input())
+
+    if n == 1:
+        total += 120
+        count += 1
+    elif n == 2:
+        total += 250
+        count += 1
+    elif n == 3:
+        total += 100
+        count += 1
+    elif n == 4:
+        total += 80
+        count += 1
+    elif n == 5:
+        break
+    else:
+        print("Invalid Choice")
+
+discount = 0
+
+if total > 500:
+    discount = total * 0.10
+
+print("Total Items:", count)
+print("Total Bill:", total)
+print("Discount:", int(discount))
+print("Final Bill:", int(total - discount))
+
+
+
+Output:
+2
+2
+1
+5
+Total Items: 3
+Total Bill: 620
+Discount: 62
+Final Bill: 558
+
+Q9. Battery Charging Simulator
+
+
+n = int(input())
+battery = 30
+
+for i in range(n):
+    ch = input().upper()
+
+    if ch == 'C':
+        battery += 10
+    elif ch == 'U':
+        battery -= 15
+    elif ch == 'S':
+        break
+
+    battery = max(0, min(100, battery))
+
+    if battery == 100:
+        break
+
+print("Final Battery:", str(battery) + "%")
+
+
+
+Output:
+4
+C
+C
+U
+C
+Final Battery: 45%
+
+
+Q10. Lift Floor and Weight Validation System
+
+floors = int(input())
+floor = int(input())
+n = int(input())
+
+total = 0
+
+for i in range(n):
+    w = int(input())
+    total += w
+
+print("Total Weight:", total, "kg")
+
+if total > 500:
+    print("Lift Status: Overloaded")
+    print("Lift Movement: Not Allowed")
+else:
+    print("Lift Status: Approved")
+
+    p = int(input())
+
+    for i in range(p):
+        ch = input().upper()
+
+        if ch == 'U':
+            if floor < floors - 1:
+                floor += 1
+            else:
+                print("Invalid Movement: Maximum Floor Reached")
+
+        elif ch == 'D':
+            if floor > 0:
+                floor -= 1
+            else:
+                print("Invalid Movement: Ground Floor Reached")
+
+    print("Final Floor:", floor)
+
+output
+
+
+10
+2
+3
+60
+70
+80
+Total Weight: 210 kg
+Lift Status: Approved
+4
+U
+U
+D
+U
+Final Floor: 4
