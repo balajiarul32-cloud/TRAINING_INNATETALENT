@@ -1,0 +1,16 @@
+n = int(input())
+nums = list(map(int, input().split()))
+
+positive = []
+negative = []
+
+for num in nums:
+    if num > 0:
+        positive.append(num)
+    elif num < 0:
+        negative.append(num)
+
+for num in positive:
+    print(num, end=" ")
+print()
+

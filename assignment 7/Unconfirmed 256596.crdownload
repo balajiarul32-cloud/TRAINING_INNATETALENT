@@ -1,0 +1,25 @@
+# Read number of elements
+n = int(input())
+
+# Read array
+arr = list(map(int, input().split()))
+
+# Read operation
+op = input().split()
+
+if op[0] == 'D':
+    # Delete element at index
+    idx = int(op[1])
+    arr.pop(idx)
+
+elif op[0] == 'U':
+    # Update element at index
+    idx = int(op[1])
+    value = int(op[2])
+    arr[idx] = value
+
+# Print result
+if len(arr) == 0:
+    print("EMPTY")
+else:
+    print(*arr)

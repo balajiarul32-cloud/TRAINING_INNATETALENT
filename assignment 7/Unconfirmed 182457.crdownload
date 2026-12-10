@@ -1,0 +1,20 @@
+# Read number of elements
+n = int(input())
+
+# Read list elements
+lst = list(map(int, input().split()))
+
+# Add value to end
+add_val = int(input())
+lst.append(add_val)
+
+# Insert value at given position
+val, pos = map(int, input().split())
+lst.insert(pos, val)
+
+# Remove first occurrence of value
+remove_val = int(input())
+lst.remove(remove_val)
+
+# Print final list
+print(*lst)

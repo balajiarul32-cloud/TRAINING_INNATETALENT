@@ -1,0 +1,15 @@
+n, m = map(int, input().split())
+
+list1 = list(map(int, input().split())) if n > 0 else []
+list2 = list(map(int, input().split())) if m > 0 else []
+
+merged = []
+
+for num in list1:
+    merged.append(num)
+
+for num in list2:
+    merged.append(num)
+
+for num in merged:
+    print(num, end=" ")

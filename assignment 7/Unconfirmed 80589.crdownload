@@ -1,0 +1,18 @@
+# Read number of integers
+n = int(input())
+
+# Read the list of integers
+arr = list(map(int, input().split()))
+
+even_count = 0
+odd_count = 0
+
+# Count even and odd numbers
+for num in arr:
+    if num % 2 == 0:
+        even_count += 1
+    else:
+        odd_count += 1
+
+# Print result
+print(even_count, odd_count)

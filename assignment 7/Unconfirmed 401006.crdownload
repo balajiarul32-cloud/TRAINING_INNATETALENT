@@ -1,0 +1,26 @@
+n = int(input())
+nums = list(map(int, input().split()))
+
+even = []
+odd = []
+
+for num in nums:
+    if num % 2 == 0:
+        even.append(num)
+    else:
+        odd.append(num)
+
+print("Even:", end=" ")
+if len(even) == 0:
+    print("NONE")
+else:
+    for num in even:
+        print(num, end=" ")
+    print()
+
+print("Odd:", end=" ")
+if len(odd) == 0:
+    print("NONE")
+else:
+    for num in odd:
+        print(num, end=" ")

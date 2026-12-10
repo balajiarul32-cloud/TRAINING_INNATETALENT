@@ -1,0 +1,15 @@
+# Read 5 integers into a list
+numbers = list(map(int, input().split()))
+
+# Initialize sum and product
+total = 0
+product = 1
+
+# Use a loop to calculate sum and product
+for num in numbers:
+    total += num
+    product *= num
+
+# Print results
+print(total)
+print(product)
