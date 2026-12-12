@@ -1,0 +1,14 @@
+# Read 3 rows
+matrix = [list(map(int, input().split())) for _ in range(3)]
+
+# Sort each row using Bubble Sort
+for row in matrix:
+    n = len(row)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if row[j] > row[j + 1]:
+                row[j], row[j + 1] = row[j + 1], row[j]
+
+# Print the sorted rows
+for row in matrix:
+    print(*row)

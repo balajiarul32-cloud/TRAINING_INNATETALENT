@@ -1,0 +1,32 @@
+# Read rows and columns
+R, C = map(int, input().split())
+
+# Read matrix
+matrix = [list(map(int, input().split())) for _ in range(R)]
+
+product = 1
+
+# Special case: one row or one column
+if R == 1:
+    for j in range(C):
+        product *= matrix[0][j]
+
+elif C == 1:
+    for i in range(R):
+        product *= matrix[i][0]
+
+else:
+    # First row
+    for j in range(C):
+        product *= matrix[0][j]
+
+    # Last row
+    for j in range(C):
+        product *= matrix[R - 1][j]
+
+    # First and last columns (excluding corners)
+    for i in range(1, R - 1):
+        product *= matrix[i][0]
+        product *= matrix[i][C - 1]
+
+print(product)

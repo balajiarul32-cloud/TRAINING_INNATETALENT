@@ -1,0 +1,14 @@
+# Read inputs
+name = input()
+roll_no = input()
+department = input()
+mark = input()
+
+# Store in a tuple
+student = (name, roll_no, department, mark)
+
+# Print output
+print("Student Name:", student[0])
+print("Roll Number:", student[1])
+print("Department:", student[2])
+print("Mark:", student[3])

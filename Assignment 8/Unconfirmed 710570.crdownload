@@ -1,0 +1,20 @@
+# Read size of matrix
+N = int(input())
+
+is_identity = True
+
+for i in range(N):
+    row = list(map(int, input().split()))
+
+    for j in range(N):
+        if i == j:  # Diagonal element
+            if row[j] != 1:
+                is_identity = False
+        else:  # Non-diagonal element
+            if row[j] != 0:
+                is_identity = False
+
+if is_identity:
+    print("Identity Matrix")
+else:
+    print("Not Identity Matrix")
