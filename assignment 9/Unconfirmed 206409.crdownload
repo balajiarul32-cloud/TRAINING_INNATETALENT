@@ -1,0 +1,57 @@
+class BankAccount:
+    def get_details(self, name, balance):
+        self.name = name
+        self.balance = balance
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.balance += amount
+
+    def withdraw(self, amount):
+        if amount > 0 and amount <= self.balance:
+            self.balance -= amount
+            return True
+        else:
+            print("Insufficient Balance")
+            return False
+
+    def display_balance(self):
+        print("Current Balance:", self.balance)
+
+
+name1, balance1, dep1, with1 = input().split()
+name2, balance2, dep2, with2 = input().split()
+
+balance1 = int(balance1)
+dep1 = int(dep1)
+with1 = int(with1)
+
+balance2 = int(balance2)
+dep2 = int(dep2)
+with2 = int(with2)
+
+acc1 = BankAccount()
+acc2 = BankAccount()
+
+acc1.get_details(name1, balance1)
+acc2.get_details(name2, balance2)
+
+print("Account 1:")
+print("Account Holder:", name1)
+print("Initial Balance:", balance1)
+print("Deposit:", dep1)
+acc1.deposit(dep1)
+print("Withdrawal:", with1)
+acc1.withdraw(with1)
+acc1.display_balance()
+
+print()
+
+print("Account 2:")
+print("Account Holder:", name2)
+print("Initial Balance:", balance2)
+print("Deposit:", dep2)
+acc2.deposit(dep2)
+print("Withdrawal:", with2)
+acc2.withdraw(with2)
+acc2.display_balance()

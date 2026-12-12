@@ -1,0 +1,25 @@
+class Student:
+    def get_details(self):
+        self.name = input()
+        self.roll_no = input()
+        self.department = input()
+
+    def display_details(self):
+        print("Name:", self.name)
+        print("Roll Number:", self.roll_no)
+        print("Department:", self.department)
+
+
+s1 = Student()
+s2 = Student()
+
+s1.get_details()
+s2.get_details()
+
+print("Student 1 Details:")
+s1.display_details()
+
+print()
+
+print("Student 2 Details:")
+s2.display_details()

@@ -1,0 +1,31 @@
+def is_prime(n):
+    if n <= 1:
+        return False
+
+    i = 2
+    while i * i <= n:
+        if n % i == 0:
+            return False
+        i += 1
+
+    return True
+
+
+def is_palindrome(n):
+    original = n
+    rev = 0
+
+    while n > 0:
+        digit = n % 10
+        rev = rev * 10 + digit
+        n //= 10
+
+    return original == rev
+
+
+n = int(input())
+
+if is_prime(n) and is_palindrome(n):
+    print("YES")
+else:
+    print("NO")

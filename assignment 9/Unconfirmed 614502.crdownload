@@ -1,0 +1,20 @@
+def count_even_digits(n):
+    n = abs(n)
+
+    if n == 0:
+        return 1
+
+    count = 0
+
+    while n > 0:
+        digit = n % 10
+        if digit % 2 == 0:
+            count += 1
+        n //= 10
+
+    return count
+
+
+a, b, c = map(int, input().split())
+
+print(count_even_digits(a), count_even_digits(b), count_even_digits(c))
